@@ -7,35 +7,31 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 <script>
-tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:['DM Sans','sans-serif']},colors:{ink:{DEFAULT:'#0e0e11',50:'#f5f5f7',100:'#e8e8ec',200:'#c8c8d0',400:'#8888a0',600:'#44445a',800:'#1a1a28',900:'#0e0e11'},acid:{DEFAULT:'#c8f135',light:'#d8f760',dark:'#9cbd1a'},slate:{DEFAULT:'#1e1e2e',light:'#2a2a3e',border:'#32324a'}},animation:{'fade-up':'fadeUp 0.5s ease both','fade-in':'fadeIn 0.4s ease both','pulse-dot':'pulseDot 2s ease-in-out infinite','bar-grow':'barGrow 0.8s cubic-bezier(0.34,1.56,0.64,1) both'},keyframes:{fadeUp:{from:{opacity:0,transform:'translateY(18px)'},to:{opacity:1,transform:'none'}},fadeIn:{from:{opacity:0},to:{opacity:1}},pulseDot:{'0%,100%':{transform:'scale(1)',opacity:1},'50%':{transform:'scale(1.4)',opacity:0.6}},barGrow:{from:{width:'0%'},to:{}}}}}}
+tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:['DM Sans','sans-serif']},colors:{ink:{DEFAULT:'#1e293b',50:'#f8fafc',100:'#f1f5f9',200:'#e2e8f0',400:'#94a3b8',600:'#475569',800:'#334155',900:'#0f172a'},acid:{DEFAULT:'#ff6b00',light:'#ff8533',dark:'#d95b00'},slate:{DEFAULT:'#ffffff',light:'#fcfbf9',border:'#f1e9e2'}},animation:{'fade-up':'fadeUp 0.5s ease both','fade-in':'fadeIn 0.4s ease both','pulse-dot':'pulseDot 2s ease-in-out infinite','bar-grow':'barGrow 0.8s cubic-bezier(0.34,1.56,0.64,1) both'},keyframes:{fadeUp:{from:{opacity:0,transform:'translateY(18px)'},to:{opacity:1,transform:'none'}},fadeIn:{from:{opacity:0},to:{opacity:1}},pulseDot:{'0%,100%':{transform:'scale(1)',opacity:1},'50%':{transform:'scale(1.4)',opacity:0.6}},barGrow:{from:{width:'0%'},to:{}}}}}}
 </script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
-body{background:#0e0e11;font-family:'DM Sans',sans-serif;color:#fff}
-input[type=range]{-webkit-appearance:none;appearance:none;height:6px;background:#32324a;border-radius:999px;outline:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#c8f135;border:3px solid #0e0e11;box-shadow:0 0 0 2px #c8f135;cursor:pointer;transition:transform .15s}
+body{background:#faf8f6;font-family:'DM Sans',sans-serif;color:#1e293b}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;background:#e2e8f0;border-radius:999px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#ff6b00;border:3px solid #fff;box-shadow:0 0 0 2px #ff6b00;cursor:pointer;transition:transform .15s}
 input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
 ::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-track{background:#1e1e2e}
-::-webkit-scrollbar-thumb{background:#44445a;border-radius:3px}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23c8f135' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+::-webkit-scrollbar-track{background:#f1f5f9}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ff6b00' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .result-card{animation:fadeUp .5s ease both}
-.bar-fill{animation:barGrow .9s cubic-bezier(0.34,1.56,0.64,1) both}
-.noise::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.35}
-.glow{box-shadow:0 0 40px rgba(200,241,53,.08)}
-.glow-btn:hover{box-shadow:0 0 30px rgba(200,241,53,.35)}
-.tab-active{background:#c8f135;color:#0e0e11}
-.tab-inactive{background:transparent;color:#8888a0}
-.tab-inactive:hover{color:#c8c8d0}
-.badge-real{display:inline-flex;align-items:center;gap:4px;background:rgba(200,241,53,.12);border:1px solid rgba(200,241,53,.3);color:#c8f135;border-radius:999px;font-size:10px;font-weight:600;padding:2px 8px;letter-spacing:.05em;text-transform:uppercase}
-.badge-est{display:inline-flex;align-items:center;gap:4px;background:rgba(136,136,160,.12);border:1px solid rgba(136,136,160,.3);color:#8888a0;border-radius:999px;font-size:10px;font-weight:600;padding:2px 8px;letter-spacing:.05em;text-transform:uppercase}
-strong.hi{color:#c8f135}
+.noise::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.35}
+.glow{box-shadow:0 15px 35px -5px rgba(249,115,22,0.06),0 5px 15px -3px rgba(0,0,0,0.03)}
+.glow-btn:hover{box-shadow:0 10px 25px -5px rgba(249,115,22,0.4)}
+.badge-real{display:inline-flex;align-items:center;gap:4px;background:#fff7ed;border:1px solid #ffedd5;color:#ea580c;border-radius:999px;font-size:10px;font-weight:600;padding:2px 8px;letter-spacing:.05em;text-transform:uppercase}
+.badge-est{display:inline-flex;align-items:center;gap:4px;background:#f8fafc;border:1px solid #e2e8f0;color:#64748b;border-radius:999px;font-size:10px;font-weight:600;padding:2px 8px;letter-spacing:.05em;text-transform:uppercase}
+strong.hi{color:#ff6b00}
 </style>
 </head>
 <body class="noise min-h-screen relative">
 <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-  <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full" style="background:radial-gradient(circle,rgba(200,241,53,.06) 0%,transparent 70%)"></div>
-  <div class="absolute -bottom-32 -left-32 w-80 h-80 rounded-full" style="background:radial-gradient(circle,rgba(200,241,53,.04) 0%,transparent 70%)"></div>
+  <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full" style="background:radial-gradient(circle,rgba(255,107,0,.07) 0%,transparent 70%)"></div>
+  <div class="absolute -bottom-32 -left-32 w-80 h-80 rounded-full" style="background:radial-gradient(circle,rgba(255,107,0,.04) 0%,transparent 70%)"></div>
 </div>
 
 <div class="relative z-10 max-w-2xl mx-auto px-4 py-10">
@@ -44,48 +40,41 @@ strong.hi{color:#c8f135}
   <header class="mb-10 animate-fade-up">
     <div class="flex items-center gap-3 mb-3">
       <div class="w-2 h-2 rounded-full bg-acid animate-pulse-dot"></div>
-      <span class="text-xs font-body tracking-widest uppercase text-acid/70">NTA Official Data · NEET 2025</span>
+      <span class="text-xs font-body tracking-widest uppercase text-acid/70">NTA Official Data  </span>
     </div>
     <h1 class="font-display text-5xl font-800 leading-none tracking-tight mb-2">
       NEET<span class="text-acid">.</span><br/>Rank Predictor
     </h1>
-    <p class="text-ink-400 font-body text-sm leading-relaxed mt-3">
-      Enter your marks → Get AIR, State Rank, Percentile &amp; Category Rank instantly.<br/>
-      <span class="text-acid/60">22,09,318 candidates · NTA Press Release 14 June 2025 + State Merit Lists.</span>
-    </p>
-    <div class="flex flex-wrap gap-2 mt-3">
-      <span class="badge-real">✓ MP 2025 Actual Data</span>
-      <span class="badge-real">✓ UP 2024 Actual Data</span>
-      <span class="badge-real">✓ Kerala 2024 Actual Data</span>
-      <span class="badge-real">✓ Telangana 2024-25 Actual Data</span>
-      <span class="badge-est">~ Other States Estimated</span>
-    </div>
+    <p class="text-ink-4=600 font-body text-sm leading-relaxed mt-3">
+      Enter your marks → Get AIR, State Rank &amp; Percentile instantly.<br/>
+     </p>
+    
   </header>
 
   <!-- INPUT CARD -->
   <div class="rounded-2xl border border-slate-border bg-slate p-6 mb-4 glow animate-fade-up" style="animation-delay:.1s">
     <div class="mb-7">
       <div class="flex justify-between items-end mb-3">
-        <label class="font-display text-xs font-600 uppercase tracking-widest text-ink-400">Marks</label>
+        <label class="font-display text-xs font-600 uppercase tracking-widest text-ink-600">Marks</label>
         <div class="flex items-baseline gap-1">
           <input type="number" id="marksInput" min="0" max="720" value="500"
             class="w-20 text-right bg-transparent font-display font-700 text-4xl text-acid outline-none border-b border-slate-border focus:border-acid transition-colors"
             oninput="syncSlider(this.value)"/>
-          <span class="text-ink-400 font-body text-sm">/ 720</span>
+          <span class="text-ink-600 font-body text-sm">/ 720</span>
         </div>
       </div>
       <input type="range" id="marksSlider" min="0" max="720" step="1" value="500" class="w-full" oninput="syncInput(this.value)"/>
       <div class="flex justify-between mt-1">
-        <span class="text-xs text-ink-400/60 font-body">0</span>
-        <span class="text-xs text-ink-400/60 font-body">360</span>
-        <span class="text-xs text-ink-400/60 font-body">720</span>
+        <span class="text-xs text-ink-600/60 font-body">0</span>
+        <span class="text-xs text-ink-600/60 font-body">360</span>
+        <span class="text-xs text-ink-600/60 font-body">720</span>
       </div>
     </div>
 
     <div class="grid grid-cols-2 gap-4 mb-7">
       <div>
-        <label class="block font-display text-xs font-600 uppercase tracking-widest text-ink-400 mb-2">Category</label>
-        <select id="catSelect" class="w-full bg-slate-light border border-slate-border text-white font-body text-sm rounded-xl px-4 py-3 outline-none focus:border-acid appearance-none cursor-pointer transition-colors">
+        <label class="block font-display text-xs font-600 uppercase tracking-widest text-ink-600 mb-2">Category</label>
+        <select id="catSelect" class="w-full bg-slate-light border border-slate-border text-slate-800 font-body text-sm rounded-xl px-4 py-3 outline-none focus:border-acid appearance-none cursor-pointer transition-colors">
           <option value="general">General / UR</option>
           <option value="ews">EWS</option>
           <option value="obc">OBC-NCL</option>
@@ -94,8 +83,8 @@ strong.hi{color:#c8f135}
         </select>
       </div>
       <div>
-        <label class="block font-display text-xs font-600 uppercase tracking-widest text-ink-400 mb-2">State</label>
-        <select id="stateSelect" class="w-full bg-slate-light border border-slate-border text-white font-body text-sm rounded-xl px-4 py-3 outline-none focus:border-acid appearance-none cursor-pointer transition-colors">
+        <label class="block font-display text-xs font-600 uppercase tracking-widest text-ink-600 mb-2">State</label>
+        <select id="stateSelect" class="w-full bg-slate-light border border-slate-border text-slate-800 font-body text-sm rounded-xl px-4 py-3 outline-none focus:border-acid appearance-none cursor-pointer transition-colors">
           <option value="AP">Andhra Pradesh</option>
           <option value="AR">Arunachal Pradesh</option>
           <option value="AS">Assam</option>
@@ -136,103 +125,31 @@ strong.hi{color:#c8f135}
       <div id="statusDot" class="w-3 h-3 rounded-full flex-shrink-0"></div>
       <div>
         <div id="statusTitle" class="font-display font-700 text-sm"></div>
-        <div id="statusSub" class="font-body text-xs text-ink-400 mt-0.5"></div>
+        <div id="statusSub" class="font-body text-xs text-ink-600 mt-0.5"></div>
       </div>
     </div>
 
     <div class="grid grid-cols-3 gap-3 mb-4">
       <div class="result-card rounded-2xl border border-slate-border bg-slate p-4 text-center" style="animation-delay:.05s">
-        <div class="font-display text-xs font-600 uppercase tracking-widest text-ink-400 mb-1">AIR</div>
-        <div id="airVal" class="font-display font-800 text-2xl text-white leading-none mb-1">—</div>
-        <div class="font-body text-xs text-ink-400">All India Rank</div>
+        <div class="font-display text-xs font-600 uppercase tracking-widest text-ink-600 mb-1">AIR</div>
+        <div id="airVal" class="  font-sans font-black text-2xl text-ink-900 leading-none mb-1">—</div>
+        <div class="font-body text-xs text-ink-600">All India Rank</div>
       </div>
       <div class="result-card rounded-2xl border border-acid/30 bg-acid/5 p-4 text-center" style="animation-delay:.1s">
         <div class="font-display text-xs font-600 uppercase tracking-widest text-acid/70 mb-1">State</div>
-        <div id="stateVal" class="font-display font-800 text-2xl text-acid leading-none mb-1">—</div>
-        <div id="stateNameSmall" class="font-body text-xs text-ink-400">State Rank</div>
+        <div id="stateVal" class="  font-sans font-black text-2xl text-ink-900 leading-none mb-1">—</div>
+        <div id="stateNameSmall" class="font-body text-xs text-ink-600">State Rank</div>
       </div>
       <div class="result-card rounded-2xl border border-slate-border bg-slate p-4 text-center" style="animation-delay:.15s">
-        <div class="font-display text-xs font-600 uppercase tracking-widest text-ink-400 mb-1">Percentile</div>
-        <div id="pctVal" class="font-display font-800 text-2xl text-white leading-none mb-1">—</div>
-        <div class="font-body text-xs text-ink-400">National level</div>
+        <div class="font-display text-xs font-600 uppercase tracking-widest text-ink-600 mb-1">Percentile</div>
+        <div id="pctVal" class="  font-sans font-black text-2xl text-ink-900 leading-none mb-1">—</div>
+        <div class="font-body text-xs text-ink-600">National level</div>
       </div>
     </div>
 
-    <div class="grid grid-cols-2 gap-3 mb-4">
-      <div class="result-card rounded-2xl border border-slate-border bg-slate p-4" style="animation-delay:.18s">
-        <div class="font-display text-xs font-600 uppercase tracking-widest text-ink-400 mb-1">Category Rank</div>
-        <div id="catRankVal" class="font-display font-700 text-xl text-white">—</div>
-        <div id="catRankLabel" class="font-body text-xs text-ink-400 mt-0.5">—</div>
-      </div>
-      <div class="result-card rounded-2xl border border-slate-border bg-slate p-4" style="animation-delay:.2s">
-        <div class="font-display text-xs font-600 uppercase tracking-widest text-ink-400 mb-1">Data Source</div>
-        <div id="dataSourceBadge" class="mt-1"></div>
-        <div id="dataSourceNote" class="font-body text-xs text-ink-400 mt-1"></div>
-      </div>
-    </div>
-
-    <div class="result-card rounded-2xl border border-slate-border bg-slate p-5 mb-4" style="animation-delay:.2s">
-      <div class="flex justify-between items-center mb-3">
-        <span class="font-display text-xs font-600 uppercase tracking-widest text-ink-400">Percentile Position</span>
-        <span id="pctBarLabel" class="font-display font-700 text-sm text-acid">—</span>
-      </div>
-      <div class="h-2.5 bg-slate-light rounded-full overflow-hidden mb-2">
-        <div id="pctBar" class="h-full rounded-full bar-fill" style="width:0%;background:linear-gradient(90deg,#44445a,#c8f135)"></div>
-      </div>
-      <div class="flex justify-between">
-        <span class="font-body text-xs text-ink-400/50">0th</span>
-        <span class="font-body text-xs text-ink-400/50">50th</span>
-        <span class="font-body text-xs text-ink-400/50">99.99th</span>
-      </div>
-    </div>
-
-    <!-- TABS -->
-    <div class="result-card rounded-2xl border border-slate-border bg-slate overflow-hidden mb-4" style="animation-delay:.25s">
-      <div class="flex border-b border-slate-border">
-        <button class="tab-btn tab-active flex-1 py-3 font-display text-xs font-600 uppercase tracking-widest transition-all" data-tab="breakdown" onclick="switchTab('breakdown')">Breakdown</button>
-        <button class="tab-btn tab-inactive flex-1 py-3 font-display text-xs font-600 uppercase tracking-widest transition-all" data-tab="formula" onclick="switchTab('formula')">Formula</button>
-        <button class="tab-btn tab-inactive flex-1 py-3 font-display text-xs font-600 uppercase tracking-widest transition-all" data-tab="category" onclick="switchTab('category')">Category</button>
-      </div>
-
-      <div id="tab-breakdown" class="p-5">
-        <div class="space-y-0">
-          <div class="flex justify-between items-center py-2.5 border-b border-slate-border/50"><span class="font-body text-sm text-ink-400">Marks entered</span><span id="bd-marks" class="font-display font-600 text-sm text-white">—</span></div>
-          <div class="flex justify-between items-center py-2.5 border-b border-slate-border/50"><span class="font-body text-sm text-ink-400">All India Rank (AIR)</span><span id="bd-air" class="font-display font-600 text-sm text-white">—</span></div>
-          <div class="flex justify-between items-center py-2.5 border-b border-slate-border/50"><span class="font-body text-sm text-ink-400">Category Rank</span><span id="bd-catrank" class="font-display font-600 text-sm text-acid">—</span></div>
-          <div class="flex justify-between items-center py-2.5 border-b border-slate-border/50"><span class="font-body text-sm text-ink-400">State appeared (NTA 2025)</span><span id="bd-stapp" class="font-display font-600 text-sm text-white">—</span></div>
-          <div class="flex justify-between items-center py-2.5 border-b border-slate-border/50"><span class="font-body text-sm text-ink-400">National appeared (2025)</span><span class="font-display font-600 text-sm text-white">22,09,318</span></div>
-          <div class="flex justify-between items-center py-2.5 border-b border-slate-border/50"><span class="font-body text-sm text-ink-400">State rank method</span><span id="bd-method" class="font-display font-600 text-sm text-acid">—</span></div>
-          <div class="flex justify-between items-center py-2.5"><span class="font-body text-sm text-ink-400">Estimated state rank</span><span id="bd-sr" class="font-display font-700 text-sm text-acid">—</span></div>
-        </div>
-      </div>
-
-      <div id="tab-formula" class="p-5 hidden">
-        <div class="space-y-4">
-          <div class="bg-slate-light rounded-xl p-4"><div class="font-display text-xs font-600 uppercase tracking-wider text-acid/70 mb-2">Step 1 — AIR</div><div id="f-step1" class="font-body text-sm text-ink-200 leading-relaxed" style="font-family:monospace">—</div></div>
-          <div class="bg-slate-light rounded-xl p-4"><div class="font-display text-xs font-600 uppercase tracking-wider text-acid/70 mb-2">Step 2 — State Rank</div><div id="f-step2" class="font-body text-sm text-ink-200 leading-relaxed" style="font-family:monospace">—</div></div>
-          <div class="bg-slate-light rounded-xl p-4"><div class="font-display text-xs font-600 uppercase tracking-wider text-acid/70 mb-2">Step 3 — Percentile</div><div id="f-step3" class="font-body text-sm text-ink-200 leading-relaxed" style="font-family:monospace">—</div></div>
-          <div class="bg-slate-light rounded-xl p-4"><div class="font-display text-xs font-600 uppercase tracking-wider text-acid/70 mb-2">Step 4 — Category Rank</div><div id="f-step4" class="font-body text-sm text-ink-200 leading-relaxed" style="font-family:monospace">—</div></div>
-        </div>
-      </div>
-
-      <div id="tab-category" class="p-5 hidden">
-        <div id="cat-details">—</div>
-      </div>
-    </div>
-
-    <!-- HISTORY -->
-    <div class="result-card rounded-2xl border border-slate-border bg-slate p-5" style="animation-delay:.3s">
-      <div class="flex justify-between items-center mb-4">
-        <span class="font-display text-xs font-600 uppercase tracking-widest text-ink-400">Recent Predictions</span>
-        <button onclick="clearHistory()" class="font-body text-xs text-ink-400/50 hover:text-ink-400 transition-colors">Clear</button>
-      </div>
-      <div id="historyList" class="space-y-2">
-        <p class="font-body text-sm text-ink-400/50 text-center py-4">No predictions yet</p>
-      </div>
-    </div>
   </div>
 
-  <p class="mt-6 font-body text-xs text-ink-400/40 leading-relaxed text-center animate-fade-in" style="animation-delay:.4s">
+  <p class="mt-6 font-body text-xs text-ink-600/40 leading-relaxed text-center animate-fade-in" style="animation-delay:.4s">
     Sources: NTA Press Release 14 June 2025 · MP Merit List Aug 2025 · UP / Kerala / Telangana State Lists (2024).
     State ranks for other states are estimated via NTA participation ratio. ±10–15% variance possible.
   </p>
@@ -322,32 +239,17 @@ function calcCatRank(air,cat){return Math.max(1,Math.round(air*(CAT_RATIO[cat]||
 
 function getStatus(marks,catKey){
   const cat=CATS[catKey],diff=marks-cat.cutoff;
-  if(marks<150)return{label:'Below 150 Marks',sub:'Minimum 150 marks required. Below 150 is very low — focus on preparation first.',cls:'border-red-500/30 bg-red-500/5',dot:'bg-red-500'};
-  if(marks<cat.cutoff)return{label:'Not Qualified',sub:`Cutoff is ${cat.cutoff} marks (${cat.pctile} required). Try again next year.`,cls:'border-red-500/30 bg-red-500/5',dot:'bg-red-500'};
-  if(diff<30)return{label:'Borderline Qualified',sub:'Private / deemed colleges possible. Government seat is very competitive.',cls:'border-yellow-500/30 bg-yellow-500/5',dot:'bg-yellow-400'};
-  if(diff<150)return{label:'Qualified ✓',sub:'Decent chances in state quota counselling. Check your state counselling authority.',cls:'border-acid/30 bg-acid/5',dot:'bg-acid'};
-  return{label:'Strong Performance 🔥',sub:'High chance of government medical college via AIQ + State quota.',cls:'border-acid/50 bg-acid/5',dot:'bg-acid'};
-}
-
-// ── HISTORY ─────────────────────────────────────────────────────────
-let history=[];
-try{history=JSON.parse(localStorage.getItem('neet25_v2')||'[]');}catch(e){}
-function saveHist(e){history.unshift(e);if(history.length>6)history=history.slice(0,6);try{localStorage.setItem('neet25_v2',JSON.stringify(history));}catch(x){}renderHist();}
-function clearHistory(){history=[];try{localStorage.removeItem('neet25_v2');}catch(e){}renderHist();}
-function renderHist(){
-  const el=document.getElementById('historyList');
-  if(!history.length){el.innerHTML='<p class="font-body text-sm text-ink-400/50 text-center py-4">No predictions yet</p>';return;}
-  el.innerHTML=history.map(h=>`<div class="flex justify-between items-center py-2.5 border-b border-slate-border/40 last:border-0"><div class="flex items-center gap-2.5"><span class="font-display font-700 text-sm text-acid">${h.marks}</span><span class="font-body text-xs text-ink-400">${h.cat} · ${h.state}</span></div><div class="text-right"><div class="font-display font-600 text-xs text-white">AIR ${fmt(h.air)}</div><div class="font-body text-xs text-ink-400/60">State ${fmt(h.sr)} · ${h.pct}%</div></div></div>`).join('');
+  if(marks<150)return{label:'Below 150 Marks',sub:'Minimum 150 marks required. Below 150 is very low — focus on preparation first.',cls:'border-red-100 bg-red-50 text-red-800',dot:'bg-red-500'};
+  if(marks<cat.cutoff)return{label:'Not Qualified',sub:`Cutoff is ${cat.cutoff} marks (${cat.pctile} required). Try again next year.`,cls:'border-red-100 bg-red-50 text-red-800',dot:'bg-red-500'};
+  if(diff<30)return{label:'Borderline Qualified',sub:'Private / deemed colleges possible. Government seat is very competitive.',cls:'border-amber-100 bg-amber-50 text-amber-800',dot:'bg-amber-500'};
+  if(diff<150)return{label:'Qualified ✓',sub:'Decent chances in state quota counselling. Check your state counselling authority.',cls:'border-orange-100 bg-orange-50 text-orange-800',dot:'bg-orange-500'};
+  return{label:'Strong Performance 🔥',sub:'High chance of government medical college via AIQ + State quota.',cls:'border-orange-200 bg-orange-50 text-orange-900 font-bold',dot:'bg-orange-600'};
 }
 
 // ── UI HELPERS ───────────────────────────────────────────────────────
 function fmt(n){return Math.round(n).toLocaleString('en-IN');}
 function syncSlider(v){document.getElementById('marksSlider').value=Math.max(0,Math.min(720,parseInt(v)||0));}
 function syncInput(v){document.getElementById('marksInput').value=Math.max(0,Math.min(720,parseInt(v)||0));}
-function switchTab(name){
-  ['breakdown','formula','category'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==name));
-  document.querySelectorAll('.tab-btn').forEach(btn=>{const a=btn.dataset.tab===name;btn.className=btn.className.replace(/tab-active|tab-inactive/g,'').trim();btn.classList.add(a?'tab-active':'tab-inactive');});
-}
 
 // ── MAIN PREDICT ─────────────────────────────────────────────────────
 function predict(){
@@ -372,12 +274,6 @@ function predict(){
     document.getElementById('stateVal').textContent='N/A';
     document.getElementById('stateNameSmall').textContent=state.name;
     document.getElementById('pctVal').textContent='N/A';
-    document.getElementById('catRankVal').textContent='N/A';
-    document.getElementById('catRankLabel').textContent='Marks below 150 — no valid prediction';
-    document.getElementById('dataSourceBadge').innerHTML='<span class="badge-est">Below 150</span>';
-    document.getElementById('dataSourceNote').textContent='Enter marks ≥ 150 for a meaningful rank estimate.';
-    const barEl=document.getElementById('pctBar');barEl.style.animation='none';void barEl.offsetHeight;barEl.style.animation='';barEl.style.width='0%';
-    document.getElementById('pctBarLabel').textContent='—';
     resultsEl.scrollIntoView({behavior:'smooth',block:'start'});
     return;
   }
@@ -423,10 +319,9 @@ function predict(){
   }
 
   const percentile=calcPercentile(air);
-  const catRank=calcCatRank(air,catKey);
   const status=getStatus(marks,catKey);
 
-  // ── Render ───────────────────────────────────────────────────────
+  // ── Render ─────────────────────────── 
   const resultsEl=document.getElementById('results');
   resultsEl.classList.remove('hidden');
   resultsEl.querySelectorAll('.result-card').forEach(el=>{el.style.animation='none';void el.offsetHeight;el.style.animation='';});
@@ -440,52 +335,11 @@ function predict(){
   document.getElementById('stateVal').textContent=fmt(stateRank);
   document.getElementById('stateNameSmall').textContent=state.name;
   document.getElementById('pctVal').textContent=percentile.toFixed(2)+'%';
-  document.getElementById('catRankVal').textContent=fmt(catRank);
-  document.getElementById('catRankLabel').textContent=cat.name+' category';
 
-  document.getElementById('dataSourceBadge').innerHTML=isReal
-    ?`<span class="badge-real">✓ Actual Data (${state.yr})</span>`
-    :`<span class="badge-est">~ Estimated</span>`;
-  document.getElementById('dataSourceNote').textContent=isReal
-    ?`${state.name} state merit list used`
-    :`NTA curve + participation ratio method`;
-
-  const barEl=document.getElementById('pctBar');
-  barEl.style.animation='none';void barEl.offsetHeight;barEl.style.animation='';
-  barEl.style.width=Math.min(99.9,percentile).toFixed(2)+'%';
-  document.getElementById('pctBarLabel').textContent=percentile.toFixed(4)+'%';
-
-  // Breakdown
-  document.getElementById('bd-marks').textContent=marks+' / 720';
-  document.getElementById('bd-air').textContent=fmt(air);
-  document.getElementById('bd-catrank').textContent=fmt(catRank)+' ('+cat.name+')';
-  document.getElementById('bd-stapp').textContent=fmt(state.app)+' candidates';
-  document.getElementById('bd-method').textContent=method;
-  document.getElementById('bd-sr').textContent=fmt(stateRank);
-
-  // Formula
-  document.getElementById('f-step1').innerHTML=step1html;
-  document.getElementById('f-step2').innerHTML=step2html;
-  document.getElementById('f-step3').innerHTML=`Percentile = (${fmt(TOTAL_APP)} − ${fmt(air)}) ÷ ${fmt(TOTAL_APP)} × 100<br>= <strong class="hi">${percentile.toFixed(4)}%</strong>`;
-  document.getElementById('f-step4').innerHTML=`Category seat ratio (${cat.name}) ≈ ${(CAT_RATIO[catKey]*100).toFixed(1)}%<br>Category Rank = ${fmt(air)} × ${CAT_RATIO[catKey]} = <strong class="hi">${fmt(catRank)}</strong>`;
-
-  // Category tab
-  const above=marks>=cat.cutoff;
-  document.getElementById('cat-details').innerHTML=`
-    <div class="flex justify-between py-2.5 border-b border-slate-border/50"><span class="font-body text-sm text-ink-400">Category</span><span class="font-display font-600 text-sm text-white">${cat.name}</span></div>
-    <div class="flex justify-between py-2.5 border-b border-slate-border/50"><span class="font-body text-sm text-ink-400">Qualifying marks range</span><span class="font-display font-600 text-sm text-white">${cat.range}</span></div>
-    <div class="flex justify-between py-2.5 border-b border-slate-border/50"><span class="font-body text-sm text-ink-400">Required percentile</span><span class="font-display font-600 text-sm text-acid">${cat.pctile}</span></div>
-    <div class="flex justify-between py-2.5 border-b border-slate-border/50"><span class="font-body text-sm text-ink-400">Your category rank</span><span class="font-display font-700 text-sm text-acid">${fmt(catRank)}</span></div>
-    <div class="flex justify-between py-2.5"><span class="font-body text-sm text-ink-400">Marks vs cutoff</span>
-      <span class="font-display font-700 text-sm ${above?'text-acid':'text-red-400'}">${marks} ${above?'≥':'<'} ${cat.cutoff} (${above?'+':''}${marks-cat.cutoff})</span>
-    </div>`;
-
-  saveHist({marks,air,cat:cat.name,state:state.name,sr:stateRank,pct:percentile.toFixed(2)});
   resultsEl.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 // Init
-renderHist();
 document.addEventListener('keydown',e=>{if(e.key==='Enter')predict();});
 </script>
 </body>
